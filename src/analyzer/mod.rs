@@ -3,5 +3,7 @@
 
 pub mod graph;
 pub mod blog_ql;
+pub mod linter;
 
 pub use graph::KnowledgeGraph;
+pub use linter::{BlogLinter, ReadabilityAnalyzer, BKTree};

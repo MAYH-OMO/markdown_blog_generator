@@ -1,0 +1,33 @@
+[package]
+name = "markdown_blog_generator"
+version = "0.1.0"
+edition = "2021"
+authors = [
+    "Ma Yuhan <1351205943@qq.com>", 
+    "Guan Qingyu <2193449381@qq.com>", 
+    "Xie Kaihang <2447060014@qq.com>"
+]
+description = "A high-performance, memory-based inverted index and knowledge graph engine"
+readme = "README.md"
+publish = false
+
+# 针对编译输出进行极致的后端性能优化
+[profile.release]
+opt-level = 3        # 最大程度优化运行速度
+lto = true           # 开启链接时优化 (Link Time Optimization)
+codegen-units = 1    # 牺牲一点编译时间，换取极致的执行效率
+panic = 'abort'      # 遇到致命错误直接中断，避免栈展开带来的开销
+
+[dependencies]
+# 核心数据序列化与反序列化（构建底层 JSON 索引必备）
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# 知识图谱引擎底层正则提取支撑
+regex = "1.10"
+
+# 高效的系统级文件目录遍历
+walkdir = "2.4"
+
+# 纯后端日志与时间戳管理 (用于 2026 年的时间标记)
+chrono = "0.4"

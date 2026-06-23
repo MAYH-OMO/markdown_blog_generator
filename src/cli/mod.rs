@@ -4,5 +4,5 @@
 pub mod parser;
 pub mod validator;
 
-pub use parser::{CliCommand, EngineConfig};
+pub use parser::{ArgParser, CliCommand, EngineConfig};
 pub use validator::SystemValidator;

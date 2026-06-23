@@ -1,21 +1,14 @@
 use std::env;
 
-/// 引擎的运行模式定义
 #[derive(Debug, PartialEq)]
 pub enum CliCommand {
-    /// 全量构建模式
     Build,
-    /// 纯后端本地网络服务与检索引擎模式
     Serve,
-    /// 触发纯文本布尔检索
     Search(String),
-    /// 显示帮助信息
     Help,
-    /// 显示版本信息
     Version,
 }
 
-/// 引擎全局上下文配置
 #[derive(Debug)]
 pub struct EngineConfig {
     pub command: CliCommand,
@@ -38,7 +31,6 @@ impl Default for EngineConfig {
 pub struct ArgParser;
 
 impl ArgParser {
-    /// 核心状态机迭代器解析
     pub fn parse_args() -> Result<EngineConfig, String> {
         let args: Vec<String> = env::args().collect();
         let mut config = EngineConfig::default();
@@ -48,6 +40,7 @@ impl ArgParser {
             return Ok(config);
         }
 
+        let mut i = 2;
         // 解析主命令
         match args[1].as_str() {
             "build" => config.command = CliCommand::Build,
@@ -57,7 +50,7 @@ impl ArgParser {
                     return Err("⚠️ 错误: 'search' 命令缺少搜索关键词参数。".to_string());
                 }
                 config.command = CliCommand::Search(args[2].clone());
-                return Ok(config); // Search 模式下忽略后续构建参数
+                i = 3; // 👉 修复：关键字占用了 args[2]，让标志位解析从 3 开始
             }
             "--help" | "-h" => {
                 config.command = CliCommand::Help;
@@ -71,7 +64,6 @@ impl ArgParser {
         }
 
         // 解析附加控制标志位 (Flags & Options)
-        let mut i = 2;
         while i < args.len() {
             match args[i].as_str() {
                 "--source" | "-s" => {
@@ -108,9 +100,9 @@ impl ArgParser {
 
     pub fn print_help() {
         println!("===============================================");
-        println!("🧠 Zhihui Weike Engine - 本地知识可视化原型系统");
+        println!("🧠 Markdown Blog Generator - 纯后端静态博客引擎");
         println!("===============================================");
-        println!("用法: zhihui_weike_engine <COMMAND> [OPTIONS]");
+        println!("用法: markdown_blog_generator <COMMAND> [OPTIONS]");
         println!("\n命令:");
         println!("  build     全量编译 Markdown，构建底层 B+ 树索引");
         println!("  serve     启动原生多线程 TCP 预览服务器");

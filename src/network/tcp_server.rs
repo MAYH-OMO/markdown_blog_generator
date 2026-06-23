@@ -14,7 +14,7 @@ use std::sync::atomic::Ordering;
 use std::sync::Arc;
 use std::time::Instant;
 
-/// Zhihui Weike 终极原生 TCP 引擎
+/// Markdown Blog Generator 终极原生 TCP 引擎
 pub struct LiveServer {
     port: u16,
     public_dir: String,

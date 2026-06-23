@@ -4,7 +4,8 @@
 pub mod b_plus_tree;
 pub mod inverted_index;
 pub mod wal;
+pub mod query_parser;
 
 pub use b_plus_tree::BPlusTree;
 pub use inverted_index::SearchEngine;
-pub use wal::WriteAheadLog;
+pub use wal::{LogEntry, WriteAheadLog};

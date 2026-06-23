@@ -5,7 +5,10 @@ pub mod b_plus_tree;
 pub mod inverted_index;
 pub mod wal;
 pub mod query_parser;
+pub mod watcher;
+pub mod bloom_filter;
 
 pub use b_plus_tree::BPlusTree;
 pub use inverted_index::SearchEngine;
 pub use wal::{LogEntry, WriteAheadLog};
+pub use bloom_filter::BloomFilter;

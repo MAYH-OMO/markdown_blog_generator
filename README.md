@@ -45,8 +45,11 @@ Git
 由于项目默认的数据源目录为 content，输出目录为 public，请在运行前按如下结构准备测试文件：
 
 git clone <your_repo_url> markdown_blog_generator
+
 cd markdown_blog_generator
+
 mkdir content
+
 echo "# 欢迎使用博客引擎\n内置 LRU 缓存 与 TF-IDF 搜索！" > content/hello.md
 
 ## 2. 编译并生成博客 (Build)

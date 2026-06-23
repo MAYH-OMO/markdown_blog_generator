@@ -5,8 +5,10 @@ pub mod http_parser;
 pub mod tcp_server;
 pub mod thread_pool;
 pub mod cache;
+pub mod telemetry;
 
 pub use http_parser::{HttpRequest, HttpResponse, HttpMethod};
 pub use tcp_server::LiveServer;
 pub use thread_pool::ThreadPool;
+pub use telemetry::MetricsRegistry;
 pub use cache::ConcurrentLruCache;

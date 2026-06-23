@@ -72,16 +72,27 @@ cargo run -- search "缓存"
 
 # 📂 项目结构说明
 Cargo.toml：依赖与项目配置
+
 src/cli/：命令行状态机解析器
+
 src/compiler/：AST 解析与 HTML 发射器
+
 src/template/：动态模板引擎与虚拟机
+
 src/storage/：B+树、倒排索引、TF-IDF与布隆过滤器
+
 src/server/：多线程 TCP 引擎与 LRU 缓存读写锁调度
+
 src/analytics/：Tarjan 算法、BK-Tree 拼写检查与 BlogQL
+
 src/main.rs：程序入口与生命周期管理
+
 content/：默认 Markdown 源文件夹 (用户创建)
+
 public/：默认 HTML 输出文件夹 (系统生成)
+
 tests/：单元测试与黑盒集成测试
+
 
 # 👥 团队协作与分工 
 本项目严格基于 Git 协作开发，共计 4000+ 行代码，团队分工如下：
